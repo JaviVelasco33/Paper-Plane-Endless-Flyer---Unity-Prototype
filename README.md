@@ -1,60 +1,60 @@
 # ✈️ Paper Plane Endless Flyer - Unity Prototype
 
-¡Bienvenido/a al repositorio de **Paper Plane Endless Flyer**! Este proyecto es un prototipo jugable desarrollado en Unity enfocado en el género *Hypercasual / Idle Arcade*. El núcleo del juego consiste en lanzar un avión de papel, controlar su dirección y gestionar mejoras de estadísticas para alcanzar distancias cada vez mayores en un desierto infinito.
+Welcome to the **Paper Plane Endless Flyer** repository! This project is a playable prototype developed in Unity, focusing on the *Hypercasual / Idle Arcade* genre. The core gameplay loop revolves around launching a paper plane, controlling its steering, and managing stat upgrades to reach greater distances across an endless desert.
 
-El objetivo principal de este desarrollo ha sido lograr un **game feel pulido, un rendimiento óptimo en móviles y un sistema de físicas blindado contra bugs de alta velocidad**.
-
----
-
-## 🚀 Características Principales
-
-### 🛸 1. Sistema de Vuelo Libre y Balístico
-* **Parábola Orgánica:** El avión utiliza un sistema de movimiento artificial híbrido con físicas de Unity. Al ser lanzado, describe una parábola majestuosa en el cielo sin límites artificiales de altura.
-* **Comportamiento Estético:** La malla del avión reacciona visualmente inclinándose y cabeceando de forma dinámica según su vector de velocidad vertical real (`Rigidbody.velocity.y`).
-
-### ⚙️ 2. Economía y Sistema de Stats (Progresión Idle)
-El bucle principal del juego se apoya en tres estadísticas clave que el jugador puede mejorar usando las monedas que recoge en cada vuelo:
-* **Potencia (Power & Durability):** No solo escala la fuerza del impulso inicial; también gestiona la **durabilidad de la inercia**. Utiliza una curva de escalado (`nivel * 0.5s`) de modo que a nivel 60, el avión retiene su velocidad máxima de misil durante 30 segundos antes de sufrir rozamiento.
-* **Planeo (Glide):** Reduce progresivamente la gravedad base y la fricción del viento, permitiendo que el avión conserve la energía horizontal durante muchísimos más metros.
-* **Ganancias Offline:** Sistema de persistencia nativo con `PlayerPrefs` que calcula el tiempo real transcurrido fuera del juego (`DateTime`). Al regresar, otorga una recompensa pasiva proporcional al nivel de la stat.
-
-### 📐 3. Generador de Terreno Cónico (Optimización Frustum)
-Para garantizar un rendimiento excelente en dispositivos móviles, se implementó un generador infinito procedural inteligente:
-* **Detección Vectorial:** Mediante el uso de productos escalares (`Vector3.Dot`), el script detecta hacia dónde mira el avión en tiempo real.
-* **Culling Dinámico:** Genera los bloques de terreno en un cono de visión delantero y un radio de seguridad lateral. Si el jugador realiza un **giro cerrado de 180º**, el mapa destruye instantáneamente los bloques que quedan a la espalda (zona rosa) y genera los del nuevo frente, manteniéndose oculto tras la niebla del horizonte.
-
-### 🌵 4. Mecánicas de Juego y Robustez (Anti-Bugs)
-* **Géiseres con Fatiga:** Los flujos de viento impulsan al avión hacia el cielo, pero aplican una penalización de gravedad acumulativa (**x1.2 por impacto**) para evitar vuelos infinitos y forzar un fin de partida estratégico.
-* **Detección Continua (CCD):** Configuración de colisión continua para evitar el "efecto túnel", garantizando que el avión choque de forma implacable contra dunas, piedras o árboles incluso a velocidades supersónicas.
-* **Frenado Estricto:** Al colisionar, el `Rigidbody` activa restricciones absolutas (`FreezeAll`) y se bloquean los disparadores de los géiseres para evitar rebotes o comportamientos extraños post-mortem.
-
-### 🏆 5. Sistema de Niveles y Dopamina
-* **Hitos de Distancia:** Cuenta con una barra de progreso de nivel de personaje basada en el récord histórico (`HighScore`).
-* **Súper Bonus de Nivel:** Al subir de nivel en un vuelo, la interfaz de recogida muta automáticamente para otorgar un botín masivo y gratificante equivalente a `2 * HighScore`.
+The main objective of this development was to achieve a polished *game feel*, optimal mobile performance, and a physics system completely proofed against high-speed edge cases.
 
 ---
 
-## 🛠️ Detalles Técnicos
+## 🚀 Key Features
 
-* **Motor:** Unity 2022.3 LTS
-* **Lenguaje:** C#
-* **Arquitectura:** Máquina de estados básica (`GameState.Idle`, `GameState.Flying`, `GameState.Landed`) para la gestión limpia de la interfaz y del flujo de juego.
-* **Persistencia:** Almacenamiento local mediante `PlayerPrefs`.
+### 🛸 1. Uncapped Ballistic Flight System
+* **Organic Trajectory:** The aircraft utilizes a hybrid artificial movement system combined with Unity's native physics. Upon launch, it describes a majestic parabolic trajectory in the sky, completely free of artificial altitude ceilings.
+* **Procedural Aesthetics:** The plane's mesh visually reacts by banking and pitching dynamically based on its real-time vertical velocity vector (`Rigidbody.velocity.y`).
+
+### ⚙️ 2. Economy & Upgrade System (Idle Progression)
+The core gameplay loop is supported by three key attributes that players can upgrade using coins collected during each flight:
+* **Power & Durability:** Not only scales the initial launch impulse force but also dictates the **inertia duration**. It utilizes a scaling curve (`level * 0.5s`), meaning that at level 60, the plane retains its maximum missile-like speed for 30 seconds before experiencing standard atmospheric drag.
+* **Glide:** Progressively dampens baseline gravity and wind drag, allowing the aircraft to preserve horizontal momentum over significantly longer distances.
+* **Offline Earnings:** A native persistence system utilizing `PlayerPrefs` that calculates the real-time elapsed duration since the last session (`DateTime`). Upon return, it awards passive income proportional to the stat's level.
+
+### 📐 3. Conical Terrain Generator (Frustum Optimization)
+To guarantee excellent performance on mobile devices, an intelligent procedural endless generator was implemented:
+* **Vectorial Detection:** Utilizing dot products (`Vector3.Dot`), the script tracks the aircraft's precise forward-facing direction in real-time.
+* **Dynamic Culling:** Spawns terrain chunks within a forward-facing field of view (FOV) cone and a lateral safety radius. If the player performs a sharp 180-degree turn, the system instantly destroys chunks behind the aircraft and instantiates the new frontal area, seamlessly hidden behind the horizon fog.
+
+### 🌵 4. Gameplay Mechanics & Robustness (Anti-Clip / Physics Proofing)
+* **Geysers with Fatigue:** Upward wind currents boost the plane into the sky but apply a cumulative gravity penalty (**x1.2 per impact**) to prevent infinite flight exploits and enforce strategic gameplay.
+* **Continuous Collision Detection (CCD):** Configured to prevent "tunneling" (clipping through geometry), ensuring the plane registers impacts flawlessly against dunes, rocks, or trees, even at supersonic speeds.
+* **Rigid Braking:** Upon collision, the `Rigidbody` instantly triggers absolute constraints (`FreezeAll`), and geyser triggers are locked out to prevent post-mortem bounces or glitchy physics behavior.
+
+### 🏆 5. Leveling System & Player Retention
+* **Distance Milestones:** Features a character level progression bar tied directly to the player's lifetime all-time high score (`HighScore`).
+* **Level-Up Super Bonus:** If a player levels up during a flight, the reward collection UI automatically updates to grant a massive, high-dopamine milestone payout equivalent to `2 * HighScore`.
 
 ---
 
-## 📁 Estructura del Repositorio
+## 🛠️ Technical Breakdown
 
-Para mantener el proyecto ligero y optimizado, se han excluido las carpetas temporales (`Library/`, `Temp/`, etc.). El repositorio contiene estrictamente el núcleo del desarrollo:
-* `/Assets`: Todos los scripts de control (`PlaneController`, `WorldGenerator`, `UIManager`, `CameraController`), materiales, escenas y prefabs.
-* `/ProjectSettings`: Configuración global del motor (capas, tags, físicas).
-* `/Packages`: Registro de paquetes de dependencias.
+* **Engine:** Unity 2022.3 LTS
+* **Language:** C#
+* **Architecture:** Basic Finite State Machine (FSM) managing (`GameState.Idle`, `GameState.Flying`, `GameState.Landed`) for clean UI state transitions and gameplay flow control.
+* **Persistence:** Local data storage via `PlayerPrefs`.
 
 ---
 
-## 🕹️ Instrucciones de Apertura
+## 📁 Repository Structure
 
-1. Clona este repositorio o descarga el archivo ZIP.
-2. Abre **Unity Hub** y selecciona *Add -> Add project from disk*.
-3. Selecciona la carpeta raíz del proyecto.
-4. Abre la escena principal ubicada en `Assets/_Project/Scenes/SampleScene.unity` y pulsa **Play**.
+To keep the project lightweight and optimized, temporary cache directories (`Library/`, `Temp/`, etc.) have been excluded. This repository contains strictly the core development files:
+* `/Assets`: All core control scripts (`PlaneController`, `WorldGenerator`, `UIManager`, `CameraController`), materials, scenes, and prefabs.
+* `/ProjectSettings`: Global engine configurations (layers, tags, physics matrices).
+* `/Packages`: Package manager dependency manifests.
+
+---
+
+## 🕹️ Setup & Installation Instructions
+
+1. Clone this repository or download the source ZIP file.
+2. Open **Unity Hub** and click *Add -> Add project from disk*.
+3. Select the root folder of this project.
+4. Open the main scene located at `Assets/_Project/Scenes/SampleScene.unity` and press **Play**.

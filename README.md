@@ -36,7 +36,7 @@ Para garantizar un rendimiento excelente en dispositivos móviles, se implement�
 
 ## 🛠️ Detalles Técnicos
 
-* **Motor:** Unity 2022.3 LTS (u otra versión que utilices)
+* **Motor:** Unity 2022.3 LTS
 * **Lenguaje:** C#
 * **Arquitectura:** Máquina de estados básica (`GameState.Idle`, `GameState.Flying`, `GameState.Landed`) para la gestión limpia de la interfaz y del flujo de juego.
 * **Persistencia:** Almacenamiento local mediante `PlayerPrefs`.
@@ -57,4 +57,4 @@ Para mantener el proyecto ligero y optimizado, se han excluido las carpetas temp
 1. Clona este repositorio o descarga el archivo ZIP.
 2. Abre **Unity Hub** y selecciona *Add -> Add project from disk*.
 3. Selecciona la carpeta raíz del proyecto.
-4. Abre la escena principal ubicada en `Assets/_Project/Scenes/MainScene.unity` y pulsa **Play**.
+4. Abre la escena principal ubicada en `Assets/_Project/Scenes/SampleScene.unity` y pulsa **Play**.

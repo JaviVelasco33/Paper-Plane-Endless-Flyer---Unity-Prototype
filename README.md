@@ -36,7 +36,7 @@ To guarantee excellent performance on mobile devices, an intelligent procedural 
 
 ## 🛠️ Technical Breakdown
 
-* **Engine:** Unity 2022.3 LTS
+* **Engine:** Unity 2022.3.62f2
 * **Language:** C#
 * **Architecture:** Basic Finite State Machine (FSM) managing (`GameState.Idle`, `GameState.Flying`, `GameState.Landed`) for clean UI state transitions and gameplay flow control.
 * **Persistence:** Local data storage via `PlayerPrefs`.
